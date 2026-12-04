@@ -1,6 +1,7 @@
 package com.sxr.framemax.shizuku;
 import com.sxr.framemax.IFrameMaxShell;
 
+
 import android.os.RemoteException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -26,6 +27,16 @@ public class ShellService extends IFrameMaxShell.Stub {
             out.append("error: ").append(e.getMessage());
         }
         return new String[]{String.valueOf(code), out.toString()};
+    }
+
+    @Override
+    public int getPid() {
+        return android.os.Process.myPid();
+    }
+
+    @Override
+    public int getUid() {
+        return android.os.Process.myUid();
     }
 
     public static void main(String[] args) {

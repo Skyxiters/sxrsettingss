@@ -14,7 +14,15 @@ public class ShizukuManager {
 
     private static final String SERVICE_ID = "framemax_shell";
     private static final String SERVICE_CLASS = "com.sxr.framemax.shizuku.ShellService";
-    private static final String SERVICE_VERSION = "1";
+    private static final String SERVICE_VERSION = "2";
+
+    private volatile long readyAt = 0L;
+    private volatile int servicePid = -1;
+    private volatile int serviceUid = -1;
+
+    public long readyAt() { return readyAt; }
+    public int servicePid() { return servicePid; }
+    public int serviceUid() { return serviceUid; }
 
     private volatile IFrameMaxShell service;
     private volatile boolean binderReceived = false;
@@ -61,9 +69,17 @@ public class ShizukuManager {
             Shizuku.bindUserService(args, new ServiceConnection() {
                 @Override public void onServiceConnected(ComponentName n, IBinder b) {
                     service = IFrameMaxShell.Stub.asInterface(b);
+                    readyAt = android.os.SystemClock.elapsedRealtime();
+                    try {
+                        servicePid = service.getPid();
+                        serviceUid = service.getUid();
+                    } catch (Exception ignored) { }
                 }
                 @Override public void onServiceDisconnected(ComponentName n) {
                     service = null;
+                    readyAt = 0L;
+                    servicePid = -1;
+                    serviceUid = -1;
                 }
             });
         } catch (Exception ignored) { }
