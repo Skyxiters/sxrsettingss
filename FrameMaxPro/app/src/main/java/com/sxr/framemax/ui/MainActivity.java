@@ -22,19 +22,14 @@ public class MainActivity extends Activity {
     private FrameLayout content;
     private TextView tabDashboard, tabTools, tabInfo;
     private View dashIndicator, toolsIndicator, infoIndicator;
-    private DashboardView dashboardView;
-    private ToolsView toolsView;
-    private InfoView infoView;
+    private View dashboardView;
+    private View toolsView;
+    private View infoView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        String crash = Prefs.str("last_crash", "");
-        if (!crash.isEmpty()) {
-            String shortCrash = crash.length() > 220 ? crash.substring(0, 220) : crash;
-            Ui.toast(this, "Last crash: " + shortCrash.replace('\n', ' '));
-            Prefs.put("last_crash", "");
-        }
+        showCrashIfAny();
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             requestPermissions(com.sxr.framemax.permission.Permissions.notifPerm(), 10);
         }
@@ -70,9 +65,9 @@ public class MainActivity extends Activity {
         content.setBackgroundColor(BG);
         root.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
 
-        dashboardView = new DashboardView(this);
-        toolsView = new ToolsView(this);
-        infoView = new InfoView(this);
+        dashboardView = safeView(() -> new DashboardView(this));
+        toolsView = safeView(() -> new ToolsView(this));
+        infoView = safeView(() -> new InfoView(this));
 
         tabDashboard.setOnClickListener(v -> show(0));
         tabTools.setOnClickListener(v -> show(1));
@@ -80,6 +75,50 @@ public class MainActivity extends Activity {
 
         setContentView(root);
         show(0);
+    }
+
+    private View safeView(java.util.concurrent.Callable<? extends View> factory) {
+        try {
+            return factory.call();
+        } catch (Throwable t) {
+            String trace = android.util.Log.getStackTraceString(t);
+            Prefs.put("last_crash", "View build: " + trace);
+            TextView err = new TextView(this);
+            err.setTextColor(0xFFFF8C1A);
+            err.setTextSize(12);
+            err.setText("Gagal memuat tampilan:\n" + trace);
+            err.setPadding(Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12));
+            return err;
+        }
+    }
+
+    private void showCrashIfAny() {
+        String crash = Prefs.str("last_crash", "");
+        if (crash.isEmpty()) return;
+        Prefs.put("last_crash", "");
+        try {
+            java.io.File f = new java.io.File(getExternalFilesDir(null), "crash.txt");
+            java.io.FileWriter w = new java.io.FileWriter(f);
+            w.write(crash);
+            w.close();
+        } catch (Exception ignored) { }
+        try {
+            TextView tv = new TextView(this);
+            tv.setText(crash);
+            tv.setTextSize(11);
+            tv.setTextColor(0xFF333333);
+            tv.setPadding(24, 24, 24, 24);
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            sv.addView(tv);
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle("Laporan crash terakhir")
+                    .setView(sv)
+                    .setPositiveButton("Tutup", null)
+                    .show();
+        } catch (Throwable ignored) {
+            Ui.toast(this, "Last crash: "
+                    + crash.substring(0, Math.min(220, crash.length())).replace('\n', ' '));
+        }
     }
 
     private LinearLayout tabColumn(TextView label, View indicator) {
