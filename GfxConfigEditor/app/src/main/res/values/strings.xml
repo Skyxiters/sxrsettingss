@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GFX Config Editor</string>
+    <string name="storage_rationale">Aplikasi ini butuh akses \"All files access\" untuk membuka file konfigurasi game di penyimpanan Anda. Tidak ada data yang dikirim ke internet.</string>
+    <string name="grant_access">Beri Akses File</string>
+    <string name="access_granted">Akses file: AKTIF</string>
+    <string name="access_denied">Akses file: BELUM AKTIF</string>
+    <string name="open_browser">Buka File Config</string>
+    <string name="presets_title">Preset Cepat</string>
+    <string name="preset_fps_30">30 FPS</string>
+    <string name="preset_fps_60">60 FPS</string>
+    <string name="preset_fps_90">90 FPS</string>
+    <string name="preset_fps_120">120 FPS</string>
+    <string name="preset_smooth">Smooth</string>
+    <string name="preset_hd">HD</string>
+    <string name="preset_balanced">Balanced</string>
+    <string name="warning_title">PERINGATAN</string>
+    <string name="warning_text">Mengubah file konfigurasi game dapat melanggar Ketentuan Layanan game tersebut dan berisiko akun Anda dibanned. Gunakan secara bijak dan tanggung sendiri risikonya. Aplikasi ini tidak berafiliasi dengan developer game mana pun.</string>
+    <string name="title_activity_browse">Pilih File Config</string>
+    <string name="title_activity_editor">Editor Config</string>
+    <string name="hint_search_key">Cari key (misal: FPS, Resolution)…</string>
+    <string name="backup_saved">Backup disimpan</string>
+    <string name="applied">Preset diterapkan</string>
+    <string name="saved">Config disimpan</string>
+    <string name="restore_done">Config dipulihkan dari backup</string>
+    <string name="no_backup">Tidak ada backup</string>
+    <string name="file_readonly">File tidak bisa ditulis (read-only)</string>
+    <string name="open_editor">Buka Editor</string>
+    <string name="restore_backup">Pulihkan Backup</string>
+</resources>

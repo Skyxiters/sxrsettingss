@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvPath"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E1E1E"
+        android:ellipsize="start"
+        android:fontFamily="monospace"
+        android:padding="10dp"
+        android:singleLine="true"
+        android:textColor="#9FA8DA"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <EditText
+            android:id="@+id/etSearch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/hint_search_key"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#757575"
+            android:textSize="13sp" />
+
+        <ImageButton
+            android:id="@+id/btnSearch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#7C4DFF"
+            android:src="@android:drawable/ic_menu_search"
+            android:contentDescription="search" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <EditText
+            android:id="@+id/etContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#000000"
+            android:fontFamily="monospace"
+            android:gravity="top"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:minHeight="400dp"
+            android:padding="12dp"
+            android:textColor="#E0E0E0"
+            android:textSize="12sp" />
+    </ScrollView>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="6dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnFps30" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preset_fps_30" android:textColor="#00BFA5" />
+            <Button android:id="@+id/btnFps60" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preset_fps_60" android:textColor="#00BFA5" />
+            <Button android:id="@+id/btnFps90" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preset_fps_90" android:textColor="#00BFA5" />
+            <Button android:id="@+id/btnFps120" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preset_fps_120" android:textColor="#00BFA5" />
+            <Button android:id="@+id/btnSmooth" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preset_smooth" android:textColor="#7C4DFF" />
+            <Button android:id="@+id/btnBalanced" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preset_balanced" android:textColor="#7C4DFF" />
+            <Button android:id="@+id/btnHd" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preset_hd" android:textColor="#7C4DFF" />
+            <Button android:id="@+id/btnSave" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SIMPAN" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnRestore" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/restore_backup" android:textColor="#FF8A80" />
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>
