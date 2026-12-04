@@ -1,4 +1,4 @@
-package com.vibe.gfxconfigeditor;
+package com.sxr.gfxpanel;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -27,7 +27,6 @@ public class EditorActivity extends Activity {
     private EditText etContent;
     private AutoCompleteTextView etSearch;
     private TextView tvPath;
-    private String original = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,8 +45,7 @@ public class EditorActivity extends Activity {
         tvPath.setText(file.getAbsolutePath());
 
         try {
-            original = FilesHelper.readText(file);
-            etContent.setText(original);
+            etContent.setText(FilesHelper.readText(file));
         } catch (IOException e) {
             Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
             finish();
@@ -69,7 +67,8 @@ public class EditorActivity extends Activity {
                 Toast.makeText(this, "Key tidak ditemukan", Toast.LENGTH_SHORT).show();
                 return;
             }
-            etContent.setSelection(Math.min(idx, text.length()), Math.min(idx + q.length(), text.length()));
+            etContent.setSelection(Math.min(idx, text.length()),
+                    Math.min(idx + q.length(), text.length()));
         });
 
         findViewById(R.id.btnSave).setOnClickListener(v -> save());
@@ -130,7 +129,7 @@ public class EditorActivity extends Activity {
         try {
             FilesHelper.backupFile(file);
             FilesHelper.writeText(file, etContent.getText().toString());
-            Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Config disimpan", Toast.LENGTH_SHORT).show();
         } catch (IOException e) {
             Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
         }
@@ -140,9 +139,9 @@ public class EditorActivity extends Activity {
         try {
             FilesHelper.restoreBackup(file);
             etContent.setText(FilesHelper.readText(file));
-            Toast.makeText(this, R.string.restore_done, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Config dipulihkan dari backup", Toast.LENGTH_SHORT).show();
         } catch (IOException e) {
-            Toast.makeText(this, R.string.no_backup, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Tidak ada backup", Toast.LENGTH_SHORT).show();
         }
     }
 }

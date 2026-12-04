@@ -1,4 +1,4 @@
-package com.vibe.gfxconfigeditor;
+package com.sxr.gfxpanel;
 
 import android.Manifest;
 import android.content.Context;
@@ -10,7 +10,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
@@ -46,19 +45,13 @@ public final class FilesHelper {
     }
 
     public static void writeText(File file, String content) throws IOException {
-        Path p = file.toPath();
-        Files.write(p, content.getBytes(StandardCharsets.UTF_8));
+        Files.write(file.toPath(), content.getBytes(StandardCharsets.UTF_8));
     }
 
     public static File backupFile(File file) throws IOException {
-        File dir = file.getParentFile();
-        File backup = new File(dir, file.getName() + ".bak");
+        File backup = new File(file.getParentFile(), file.getName() + ".bak");
         Files.copy(file.toPath(), backup.toPath(), StandardCopyOption.REPLACE_EXISTING);
         return backup;
-    }
-
-    public static boolean hasBackup(File file) {
-        return new File(file.getParentFile(), file.getName() + ".bak").exists();
     }
 
     public static void restoreBackup(File file) throws IOException {

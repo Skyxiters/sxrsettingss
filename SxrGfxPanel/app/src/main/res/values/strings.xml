@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SXR GFX Panel</string>
+    <string name="brand">SXR</string>
+    <string name="brand_sub">GFX PANEL · PREMIUM</string>
+    <string name="storage_rationale">SXR butuh akses \"All files access\" untuk membuka file config game di penyimpanan Anda. Semua proses berjalan offline di perangkat Anda.</string>
+    <string name="grant_access">BERI AKSES FILE</string>
+    <string name="access_granted">AKSES FILE: AKTIF ✓</string>
+    <string name="access_denied">AKSES FILE: BELUM AKTIF</string>
+    <string name="tab_gfx">GFX</string>
+    <string name="tab_sensi">SENSI</string>
+    <string name="tab_booster">BOOSTER</string>
+    <string name="tab_config">CONFIG</string>
+    <string name="gfx_title">GFX SETTINGS</string>
+    <string name="sensi_title">SENSITIVITAS</string>
+    <string name="booster_title">GAME BOOSTER</string>
+    <string name="config_title">CONFIG MANAGER</string>
+    <string name="select_game">PILIH GAME</string>
+    <string name="quality">KUALITAS GRAFIS</string>
+    <string name="fps_target">TARGET FPS</string>
+    <string name="apply_gfx">TERAPKAN GFX</string>
+    <string name="boost_now">BOOST SEKARANG</string>
+    <string name="open_config">BUKA FILE CONFIG</string>
+    <string name="sensi_casual">CASUAL</string>
+    <string name="sensi_ranked">RANKED</string>
+    <string name="sensi_agresif">AGRESIF</string>
+    <string name="warning_title">⚠ PERINGATAN</string>
+    <string name="warning_text">Mengubah config game dapat melanggar ToS dan berisiko banned. SXR tidak menyediakan config curang (aimbot/headshot/injektor). Gunakan dengan tanggung jawab sendiri.</string>
+    <string name="boost_tip">Tips: aktifkan mode pesawat saat main agar notifikasi tidak mengganggu, dan tutup semua aplikasi sebelum membuka game.</string>
+    <string name="hint_search_key">Cari key (misal: FPS, Resolution)…</string>
+    <string name="preset_fps_30">30 FPS</string>
+    <string name="preset_fps_60">60 FPS</string>
+    <string name="preset_fps_90">90 FPS</string>
+    <string name="preset_fps_120">120 FPS</string>
+    <string name="preset_smooth">Smooth</string>
+    <string name="preset_hd">HD</string>
+    <string name="preset_balanced">Balanced</string>
+    <string name="restore_backup">Pulihkan Backup</string>
+</resources>

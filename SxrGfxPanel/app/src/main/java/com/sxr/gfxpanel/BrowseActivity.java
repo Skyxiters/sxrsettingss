@@ -1,4 +1,4 @@
-package com.vibe.gfxconfigeditor;
+package com.sxr.gfxpanel;
 
 import android.app.Activity;
 import android.content.Intent;
