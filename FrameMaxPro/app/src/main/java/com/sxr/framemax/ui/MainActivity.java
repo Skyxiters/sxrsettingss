@@ -30,6 +30,12 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        String crash = Prefs.str("last_crash", "");
+        if (!crash.isEmpty()) {
+            String shortCrash = crash.length() > 220 ? crash.substring(0, 220) : crash;
+            Ui.toast(this, "Last crash: " + shortCrash.replace('\n', ' '));
+            Prefs.put("last_crash", "");
+        }
         if (Build.VERSION.SDK_INT >= 33) {
             requestPermissions(Permissions.notifPerm(), 10);
         }

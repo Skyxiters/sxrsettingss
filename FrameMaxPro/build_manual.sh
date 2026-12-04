@@ -20,6 +20,10 @@ $BT/aapt2 link -o $OUT/base.apk -I $PLAT \
 
 echo "== aidl =="
 $BT/aidl -o $OUT/gen app/src/main/aidl/com/sxr/framemax/IFrameMaxShell.aidl
+for a in $(find app/src/main/aidl/moe -name "*.aidl"); do
+  $BT/aidl -p $SDK/platforms/android-34/framework.aidl -I app/src/main/aidl -o $OUT/gen "$a"
+done
+find $OUT/gen -name "*.java" | wc -l
 
 echo "== javac =="
 find app/src/main/java $OUT/gen -name "*.java" > $OUT/sources.txt
